@@ -1,0 +1,27 @@
+---
+interface Props {
+  title: string;
+  org: string;
+  dates: string;
+  points: string[];
+}
+const { title, org, dates, points } = Astro.props;
+const extra = points.slice(2);
+---
+
+<article class="card reveal">
+  <header>
+    <h3>{title}</h3>
+    <p class="dates">{dates}</p>
+  </header>
+  <p class="org">{org}</p>
+  <ul>{points.slice(0, 2).map((p) => <li>{p}</li>)}</ul>
+  {extra.length > 0 && (
+    <details>
+      <summary>
+        <span class="show">Show details</span><span class="hide">Hide details</span>
+      </summary>
+      <ul>{extra.map((p) => <li>{p}</li>)}</ul>
+    </details>
+  )}
+</article>
